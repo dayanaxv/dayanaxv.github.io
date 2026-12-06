@@ -1,0 +1,531 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6d3048">
+  <meta name="description" content="Invitación digital a los XV años de Dayana Acosta Chávez.">
+
+  <title>Mis XV años | Dayana</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- PANTALLA DE ENTRADA -->
+  <div class="intro" id="intro" aria-label="Pantalla para abrir la invitación">
+
+    <div class="intro-glow"></div>
+
+    <div class="intro-copy">
+
+      <p class="eyebrow">Una celebración especial</p>
+
+      <h1>Mis XV años</h1>
+
+      <p class="intro-name">Dayana</p>
+
+      <span class="intro-line"></span>
+
+      <p class="intro-date">19 · 12 · 2026</p>
+
+      <button class="open-button" id="openInvitation" type="button">
+        Abrir invitación <span aria-hidden="true">✦</span>
+      </button>
+
+      <p class="intro-hint">
+        Toca para descubrir la invitación
+      </p>
+
+    </div>
+
+    <!-- PUERTAS ANIMADAS -->
+    <div class="doors" aria-hidden="true">
+
+      <div class="door door-left">
+        <span class="door-detail"></span>
+      </div>
+
+      <div class="door door-right">
+        <span class="door-detail"></span>
+      </div>
+
+      <div class="door-seam"></div>
+
+    </div>
+
+  </div>
+
+
+  <!-- REPRODUCTOR DE MÚSICA -->
+  <audio
+    id="backgroundMusic"
+    src="musica/1.mp3"
+    preload="metadata"
+    loop>
+  </audio>
+
+  <button
+    class="music-button"
+    id="musicToggle"
+    type="button"
+    aria-label="Reproducir música"
+    aria-pressed="false"
+    hidden>
+
+    <span class="music-icon" id="musicIcon" aria-hidden="true">♫</span>
+
+    <span class="music-label" id="musicLabel">
+      Reproducir música
+    </span>
+
+  </button>
+
+  <p
+    class="music-status"
+    id="musicStatus"
+    role="status"
+    aria-live="polite">
+  </p>
+
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main id="invitation" class="invitation" aria-hidden="true">
+
+
+    <!-- PORTADA -->
+    <section class="hero section-shell" id="inicio">
+
+      <div class="hero-image-wrap">
+
+        <img
+          class="hero-image"
+          src="imagenes/portada.jpg"
+          alt="Fotografía de Dayana"
+          fetchpriority="high">
+
+        <div class="hero-image-shade"></div>
+
+        <div class="hero-frame"></div>
+
+        <div class="hero-text">
+
+          <p class="eyebrow light">
+            Con la bendición de Dios y de nuestros padres
+          </p>
+
+          <p class="hero-small">Mis XV años</p>
+
+          <h2>Dayana</h2>
+
+          <p class="hero-surname">Acosta Chávez</p>
+
+          <span class="ornament">✦</span>
+
+          <p class="hero-date">
+            19 de diciembre · 2026
+          </p>
+
+        </div>
+
+      </div>
+
+      <div class="scroll-cue" aria-hidden="true">
+        <span></span>
+        Desliza para descubrir
+      </div>
+
+    </section>
+
+
+    <!-- MENSAJE DE BIENVENIDA -->
+    <section class="welcome section-shell section-padding">
+
+      <p class="eyebrow">Con mucha alegría</p>
+
+      <span class="section-ornament">❦</span>
+
+      <h2>
+        Hay momentos en la vida<br>
+        que merecen ser compartidos
+      </h2>
+
+      <p class="body-copy">
+        Hoy comienza una nueva etapa llena de sueños, ilusiones
+        y aventuras. Me encantaría que formaras parte de este
+        día tan especial y celebrar conmigo mis XV años.
+      </p>
+
+      <p class="signature">Dayana</p>
+
+    </section>
+
+
+    <!-- CUENTA REGRESIVA -->
+    <section class="countdown-section section-padding">
+
+      <div class="section-shell">
+
+        <p class="eyebrow light">
+          La cuenta regresiva ha comenzado
+        </p>
+
+        <h2 class="light-heading">
+          Falta muy poco
+        </h2>
+
+        <div class="countdown" id="countdown" aria-label="Cuenta regresiva">
+
+          <div class="count-box">
+            <span id="days">00</span>
+            <small>Días</small>
+          </div>
+
+          <i></i>
+
+          <div class="count-box">
+            <span id="hours">00</span>
+            <small>Horas</small>
+          </div>
+
+          <i></i>
+
+          <div class="count-box">
+            <span id="minutes">00</span>
+            <small>Minutos</small>
+          </div>
+
+          <i></i>
+
+          <div class="count-box">
+            <span id="seconds">00</span>
+            <small>Segundos</small>
+          </div>
+
+        </div>
+
+        <p class="countdown-date">
+          Sábado · 19 de diciembre de 2026
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- PADRES Y PADRINOS -->
+    <section class="family section-shell section-padding">
+
+      <p class="eyebrow">Con la compañía de</p>
+
+      <h2>Mis seres queridos</h2>
+
+      <div class="family-block">
+
+        <p class="family-label">Mis padres</p>
+
+        <p class="family-name">
+          Efraín Acosta Velázquez
+        </p>
+
+        <span class="and">y</span>
+
+        <p class="family-name">
+          María Emma Chávez Andrade
+        </p>
+
+      </div>
+
+      <div class="family-divider">
+        <span>✦</span>
+      </div>
+
+      <div class="family-block">
+
+        <p class="family-label">Mis padrinos</p>
+
+        <p class="family-name">
+          Ramiro Rodríguez Olvera
+        </p>
+
+        <span class="and">y</span>
+
+        <p class="family-name">
+          Lidia Chávez Chavez
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- EVENTOS -->
+    <section class="events-section section-padding">
+
+      <div class="section-shell">
+
+        <p class="eyebrow">Acompáñame a celebrar</p>
+
+        <h2>Detalles del evento</h2>
+
+        <div class="event-grid">
+
+
+          <!-- MISA -->
+          <article class="event-card">
+
+            <div class="event-symbol" aria-hidden="true">✧</div>
+
+            <p class="event-kicker">Primero</p>
+
+            <h3>Misa de acción de gracias</h3>
+
+            <p class="event-time">
+              8:00 de la mañana
+            </p>
+
+            <div class="event-rule"></div>
+
+            <p class="event-location">
+              Emiliano Zapata, Yautepec<br>
+              <span>(Agua Zarca)</span>
+            </p>
+
+            <a
+              class="map-link"
+              href="https://www.google.com/maps/search/?api=1&query=Agua+Zarca%2C+Emiliano+Zapata%2C+Yautepec%2C+Morelos%2C+Mexico"
+              target="_blank"
+              rel="noopener noreferrer">
+
+              Ver ubicación <span>↗</span>
+
+            </a>
+
+          </article>
+
+
+          <!-- RECEPCIÓN -->
+          <article class="event-card">
+
+            <div class="event-symbol" aria-hidden="true">✦</div>
+
+            <p class="event-kicker">Después</p>
+
+            <h3>Recepción</h3>
+
+            <p class="event-time">
+              4:30 de la tarde
+            </p>
+
+            <div class="event-rule"></div>
+
+            <p class="event-location">
+              Domo de la Nacy<br>
+              <span>La Nacy</span>
+            </p>
+
+            <a
+              class="map-link"
+              href="https://www.google.com/maps/search/?api=1&query=Domo+de+la+Nacy%2C+La+Nacy%2C+Morelos%2C+Mexico"
+              target="_blank"
+              rel="noopener noreferrer">
+
+              Ver ubicación <span>↗</span>
+
+            </a>
+
+          </article>
+
+        </div>
+
+        <p class="event-note">
+          Será un gusto contar con tu presencia.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- CÓDIGO DE VESTIMENTA -->
+    <section class="dresscode section-shell section-padding">
+
+      <p class="eyebrow">Una noche para recordar</p>
+
+      <div class="dress-icon" aria-hidden="true">✧</div>
+
+      <h2>Código de vestimenta</h2>
+
+      <p class="dress-main">Formal</p>
+
+      <div class="dress-line"></div>
+
+      <p class="body-copy">
+        Agradecemos evitar el color
+        <strong>azul cielo</strong>,
+        reservado para la quinceañera.
+      </p>
+
+      <div class="color-swatch" aria-label="Color azul cielo reservado">
+        <span></span>
+        <small>Azul cielo</small>
+      </div>
+
+    </section>
+
+
+    <!-- GALERÍA -->
+    <section class="gallery-section section-padding">
+
+      <div class="section-shell">
+
+        <p class="eyebrow light">
+          Recuerdos que comienzan
+        </p>
+
+        <h2 class="light-heading">
+          Un poquito de mí
+        </h2>
+
+        <p class="gallery-intro">
+          Cada fotografía guarda una historia.
+          Gracias por ser parte de la mía.
+        </p>
+
+        <div class="gallery-grid">
+
+          <button
+            class="gallery-photo photo-tall"
+            type="button"
+            data-image="imagenes/foto1.jpg"
+            aria-label="Ampliar fotografía 1">
+
+            <img
+              src="imagenes/foto1.jpg"
+              alt="Fotografía de Dayana 1"
+              loading="lazy">
+
+          </button>
+
+
+          <button
+            class="gallery-photo"
+            type="button"
+            data-image="imagenes/foto2.jpg"
+            aria-label="Ampliar fotografía 2">
+
+            <img
+              src="imagenes/foto2.jpg"
+              alt="Fotografía de Dayana 2"
+              loading="lazy">
+
+          </button>
+
+
+          <button
+            class="gallery-photo"
+            type="button"
+            data-image="imagenes/foto3.jpg"
+            aria-label="Ampliar fotografía 3">
+
+            <img
+              src="imagenes/foto3.jpg"
+              alt="Fotografía de Dayana 3"
+              loading="lazy">
+
+          </button>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- DESPEDIDA -->
+    <section class="closing section-shell section-padding">
+
+      <span class="section-ornament">✦</span>
+
+      <p class="eyebrow">
+        Te espero para compartir
+      </p>
+
+      <h2>
+        Una noche<br>
+        inolvidable
+      </h2>
+
+      <p class="body-copy">
+        Gracias por acompañarme en uno de los días más importantes
+        de mi vida. ¡Nos vemos pronto!
+      </p>
+
+      <p class="signature">
+        Con cariño, Dayana
+      </p>
+
+      <p class="closing-date">
+        19 · 12 · 2026
+      </p>
+
+    </section>
+
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer">
+
+      <span>✦</span>
+
+      <p>
+        Mis XV años · Dayana Acosta Chávez
+      </p>
+
+      <small>
+        Con cariño, para compartir un día especial
+      </small>
+
+    </footer>
+
+  </main>
+
+
+  <!-- VISOR DE FOTOGRAFÍAS -->
+  <div
+    class="lightbox"
+    id="lightbox"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Fotografía ampliada"
+    aria-hidden="true">
+
+    <button
+      class="lightbox-close"
+      id="lightboxClose"
+      type="button"
+      aria-label="Cerrar fotografía">
+
+      ×
+
+    </button>
+
+    <img
+      id="lightboxImage"
+      src=""
+      alt="Fotografía ampliada de Dayana">
+
+  </div>
+
+
+  <!-- JAVASCRIPT -->
+  <script src="js/script.js"></script>
+
+</body>
+</html>
