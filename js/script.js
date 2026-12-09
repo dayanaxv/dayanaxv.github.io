@@ -1,555 +1,575 @@
 
-(() => {
-
-  'use strict';
-
-
-  // ELEMENTOS PRINCIPALES
-
-  const intro = document.getElementById('intro');
-
-  const openButton = document.getElementById('openInvitation');
-
-  const invitation = document.getElementById('invitation');
-
-  const audio = document.getElementById('backgroundMusic');
-
-  const musicButton = document.getElementById('musicToggle');
-
-  const musicIcon = document.getElementById('musicIcon');
-
-  const musicLabel = document.getElementById('musicLabel');
-
-  const musicStatus = document.getElementById('musicStatus');
+// =============================================
+// LENS STUDIO
+// INVITACIÓN 02 - DAYANA ACOSTA CHÁVEZ
+// =============================================
 
 
-  // ELEMENTOS DE LA GALERÍA
+/* =============================================
+   1. CONFIGURACIÓN
+============================================= */
 
-  const lightbox = document.getElementById('lightbox');
+const invitationData = {
 
-  const lightboxImage = document.getElementById('lightboxImage');
+    celebrant: "Dayana Acosta Chávez",
 
-  const lightboxClose = document.getElementById('lightboxClose');
+    father: "Efraín Acosta Velázquez",
 
+    mother: "María Emma Chávez Andrade",
 
-  // VARIABLES DE CONTROL
+    godfather: "Ramiro Rodríguez Olvera",
 
-  let invitationOpened = false;
+    godmother: "Lidia Chávez Chávez",
 
-  let userPausedMusic = false;
+    // 19 de diciembre de 2026, hora local
+    eventDate: new Date(2026, 11, 19, 0, 0, 0),
 
-  let wasPlayingBeforeLeaving = false;
+    musicFile: "assets/musica.mp3"
 
-  let statusTimer = null;
-
-
-
-  // MENSAJE DEL REPRODUCTOR
-
-  function showMusicStatus(message) {
-
-    musicStatus.textContent = message;
-
-    musicStatus.classList.add('show');
-
-    window.clearTimeout(statusTimer);
-
-    statusTimer = window.setTimeout(() => {
-
-      musicStatus.classList.remove('show');
-
-    }, 3600);
-
-  }
+};
 
 
+/* =============================================
+   2. ELEMENTOS DEL DOM
+============================================= */
 
-  // ACTUALIZAR BOTÓN DE MÚSICA
+const intro = document.getElementById("intro");
 
-  function updateMusicButton() {
+const openButton = document.getElementById("openInvitation");
 
-    const playing = !audio.paused && !audio.ended;
+const musicPlayer = document.getElementById("musicPlayer");
 
-    musicButton.classList.toggle('is-playing', playing);
+const music = document.getElementById("backgroundMusic");
 
-    musicButton.setAttribute('aria-pressed', String(playing));
+const playPauseButton = document.getElementById("playPauseButton");
 
-    musicButton.setAttribute(
-      'aria-label',
-      playing ? 'Pausar música' : 'Reproducir música'
-    );
+const playIcon = document.getElementById("playIcon");
 
-    musicIcon.textContent = playing ? 'Ⅱ' : '♫';
+const pauseIcon = document.getElementById("pauseIcon");
 
-    musicLabel.textContent = playing
-      ? 'Pausar música'
-      : 'Reproducir música';
+const muteButton = document.getElementById("muteButton");
 
-  }
+const progressBar = document.getElementById("progressBar");
+
+const volumeControl = document.getElementById("volumeControl");
+
+const currentTimeDisplay = document.getElementById("currentTime");
+
+const durationDisplay = document.getElementById("duration");
+
+const volumePercentage = document.getElementById("volumePercentage");
+
+const playerStatus = document.getElementById("playerStatus");
 
 
+/* =============================================
+   3. ABRIR INVITACIÓN
+============================================= */
 
-  // REPRODUCIR MÚSICA
+let invitationOpened = false;
 
-  async function playMusic(showMessage = false) {
+openButton.addEventListener("click", () => {
 
-    try {
-
-      await audio.play();
-
-      userPausedMusic = false;
-
-      updateMusicButton();
-
-      if (showMessage) {
-
-        showMusicStatus('La música está reproduciéndose.');
-
-      }
-
-      return true;
-
-    } catch (error) {
-
-      updateMusicButton();
-
-      showMusicStatus(
-        'Toca el botón de música para comenzar o continuar la reproducción.'
-      );
-
-      return false;
-
+    if (invitationOpened) {
+        return;
     }
-
-  }
-
-
-
-  // PAUSAR MÚSICA
-
-  function pauseMusic({ byUser = false, message = '' } = {}) {
-
-    if (byUser) {
-
-      userPausedMusic = true;
-
-    }
-
-    audio.pause();
-
-    updateMusicButton();
-
-    if (message) {
-
-      showMusicStatus(message);
-
-    }
-
-  }
-
-
-
-  // ABRIR INVITACIÓN
-
-  openButton.addEventListener('click', async () => {
-
-    if (invitationOpened) return;
 
     invitationOpened = true;
 
-    document.body.classList.remove('locked');
+    // Deshabilitar el botón para evitar dobles clics
+    openButton.disabled = true;
 
-    invitation.classList.add('visible');
+    // Comenzar animación de las puertas
+    intro.classList.add("opened");
 
-    invitation.setAttribute('aria-hidden', 'false');
+    // Mostrar reproductor
+    musicPlayer.classList.add("visible");
 
-    musicButton.hidden = false;
+    // Intentar iniciar música directamente desde
+    // la interacción del usuario
+    playMusic();
 
-    intro.classList.add('opening');
+    // Esperar a que termine la animación
+    setTimeout(() => {
 
+        intro.classList.add("hide");
 
-    // La música comienza después de la acción del usuario.
+        document.body.classList.remove("locked");
 
-    await playMusic();
+    }, 2100);
 
+});
 
-    // Termina la animación de las puertas.
 
-    window.setTimeout(() => {
+/* =============================================
+   4. CUENTA REGRESIVA
+============================================= */
 
-      intro.classList.add('is-open');
+const daysElement = document.getElementById("days");
 
-      intro.setAttribute('aria-hidden', 'true');
+const hoursElement = document.getElementById("hours");
 
-      document.getElementById('inicio').scrollIntoView({
+const minutesElement = document.getElementById("minutes");
 
-        behavior: 'smooth',
+const secondsElement = document.getElementById("seconds");
 
-        block: 'start'
+const countdownMessage = document.getElementById("countdownMessage");
 
-      });
 
-    }, 850);
+function updateCountdown() {
 
-  });
+    const now = new Date();
 
-
-
-  // BOTÓN PARA PAUSAR Y REANUDAR
-
-  musicButton.addEventListener('click', async () => {
-
-    if (audio.paused) {
-
-      await playMusic(true);
-
-    } else {
-
-      pauseMusic({
-
-        byUser: true,
-
-        message: 'La música está en pausa.'
-
-      });
-
-    }
-
-  });
-
-
-
-  // EVENTOS DEL AUDIO
-
-  audio.addEventListener('play', updateMusicButton);
-
-  audio.addEventListener('pause', updateMusicButton);
-
-  audio.addEventListener('ended', updateMusicButton);
-
-
-  // ERROR DE ARCHIVO DE MÚSICA
-
-  audio.addEventListener('error', () => {
-
-    showMusicStatus(
-      'No se encontró musica/1.mp3. Revisa que el archivo exista y tenga ese nombre.'
-    );
-
-    updateMusicButton();
-
-  });
-
-
-
-  // DETECTAR CUANDO LA PERSONA CAMBIA DE PESTAÑA
-  // O SALE DE LA INVITACIÓN
-
-  document.addEventListener('visibilitychange', async () => {
-
-    if (!invitationOpened) return;
-
-
-    // CUANDO SALE DE LA PESTAÑA
-
-    if (document.hidden) {
-
-      wasPlayingBeforeLeaving = !audio.paused && !userPausedMusic;
-
-      if (wasPlayingBeforeLeaving) {
-
-        try {
-
-          sessionStorage.setItem(
-            'dayanaMusicTime',
-            String(audio.currentTime)
-          );
-
-        } catch (_) {}
-
-
-        pauseMusic({
-
-          message: 'Música pausada mientras estás fuera de la invitación.'
-
-        });
-
-      }
-
-      return;
-
-    }
-
-
-    // CUANDO REGRESA A LA INVITACIÓN
-
-    if (wasPlayingBeforeLeaving && !userPausedMusic) {
-
-      try {
-
-        const savedTime = sessionStorage.getItem('dayanaMusicTime');
-
-        if (
-          savedTime !== null &&
-          Number.isFinite(Number(savedTime))
-        ) {
-
-          audio.currentTime = Number(savedTime);
-
-        }
-
-      } catch (_) {}
-
-
-      const resumed = await playMusic();
-
-      if (!resumed) {
-
-        showMusicStatus(
-          'Ya regresaste. Toca el botón para continuar la música.'
-        );
-
-      }
-
-      wasPlayingBeforeLeaving = false;
-
-    }
-
-  });
-
-
-
-  // DETECTAR CUANDO EL NAVEGADOR OCULTA LA PÁGINA
-  // O LA COLOCA EN CACHÉ
-
-  window.addEventListener('pagehide', () => {
-
-    if (!audio.paused && !userPausedMusic) {
-
-      wasPlayingBeforeLeaving = true;
-
-      try {
-
-        sessionStorage.setItem(
-          'dayanaMusicTime',
-          String(audio.currentTime)
-        );
-
-      } catch (_) {}
-
-
-      audio.pause();
-
-    }
-
-  });
-
-
-
-  // DETECTAR CUANDO SE REGRESA A LA PÁGINA
-
-  window.addEventListener('pageshow', async (event) => {
-
-    if (
-      !invitationOpened ||
-      !wasPlayingBeforeLeaving ||
-      userPausedMusic
-    ) {
-
-      return;
-
-    }
-
-
-    if (event.persisted && !document.hidden) {
-
-      try {
-
-        const savedTime = sessionStorage.getItem('dayanaMusicTime');
-
-        if (
-          savedTime !== null &&
-          Number.isFinite(Number(savedTime))
-        ) {
-
-          audio.currentTime = Number(savedTime);
-
-        }
-
-      } catch (_) {}
-
-
-      await playMusic();
-
-      wasPlayingBeforeLeaving = false;
-
-    }
-
-  });
-
-
-
-  // CUENTA REGRESIVA
-  // SÁBADO 19 DE DICIEMBRE DE 2026 A LAS 08:00 H
-
-  const eventDate = new Date(
-    '2026-12-19T08:00:00-06:00'
-  ).getTime();
-
-
-  const countdownParts = {
-
-    days: document.getElementById('days'),
-
-    hours: document.getElementById('hours'),
-
-    minutes: document.getElementById('minutes'),
-
-    seconds: document.getElementById('seconds')
-
-  };
-
-
-
-  // ACTUALIZAR CUENTA REGRESIVA
-
-  function updateCountdown() {
-
-    const difference = eventDate - Date.now();
+    const difference = invitationData.eventDate.getTime() - now.getTime();
 
 
     if (difference <= 0) {
 
-      Object.values(countdownParts).forEach((element) => {
+        daysElement.textContent = "00";
 
-        element.textContent = '00';
+        hoursElement.textContent = "00";
 
-      });
+        minutesElement.textContent = "00";
 
-      document.querySelector('.countdown-date').textContent =
-        '¡Hoy es un día muy especial!';
+        secondsElement.textContent = "00";
 
-      return;
+
+        const sameDay =
+            now.getFullYear() === invitationData.eventDate.getFullYear() &&
+            now.getMonth() === invitationData.eventDate.getMonth() &&
+            now.getDate() === invitationData.eventDate.getDate();
+
+
+        countdownMessage.textContent = sameDay
+            ? "¡Hoy es el gran día!"
+            : "¡Gracias por acompañarme en este día tan especial!";
+
+        return;
 
     }
 
 
     const days = Math.floor(
-      difference / 86400000
+        difference / (1000 * 60 * 60 * 24)
     );
 
     const hours = Math.floor(
-      (difference % 86400000) / 3600000
+        (difference / (1000 * 60 * 60)) % 24
     );
 
     const minutes = Math.floor(
-      (difference % 3600000) / 60000
+        (difference / (1000 * 60)) % 60
     );
 
     const seconds = Math.floor(
-      (difference % 60000) / 1000
+        (difference / 1000) % 60
     );
 
 
-    countdownParts.days.textContent =
-      String(days).padStart(2, '0');
+    daysElement.textContent = String(days).padStart(2, "0");
 
-    countdownParts.hours.textContent =
-      String(hours).padStart(2, '0');
+    hoursElement.textContent = String(hours).padStart(2, "0");
 
-    countdownParts.minutes.textContent =
-      String(minutes).padStart(2, '0');
+    minutesElement.textContent = String(minutes).padStart(2, "0");
 
-    countdownParts.seconds.textContent =
-      String(seconds).padStart(2, '0');
-
-  }
+    secondsElement.textContent = String(seconds).padStart(2, "0");
 
 
-  updateCountdown();
+    countdownMessage.textContent = "¡Te espero para celebrar juntos!";
 
-  window.setInterval(updateCountdown, 1000);
-
-
-
-  // GALERÍA DE FOTOGRAFÍAS
-
-  document.querySelectorAll('.gallery-photo').forEach((button) => {
-
-    button.addEventListener('click', () => {
-
-      const imagePath = button.dataset.image;
-
-      lightboxImage.src = imagePath;
-
-      lightbox.classList.add('open');
-
-      lightbox.setAttribute('aria-hidden', 'false');
-
-      document.body.classList.add('locked');
-
-      lightboxClose.focus();
-
-    });
-
-  });
+}
 
 
+// Ejecutar inmediatamente y después cada segundo
+updateCountdown();
 
-  // CERRAR GALERÍA
-
-  function closeLightbox() {
-
-    lightbox.classList.remove('open');
-
-    lightbox.setAttribute('aria-hidden', 'true');
-
-    document.body.classList.remove('locked');
-
-    lightboxImage.src = '';
-
-  }
+const countdownInterval = setInterval(updateCountdown, 1000);
 
 
+/* =============================================
+   5. CONFIGURACIÓN DEL REPRODUCTOR
+============================================= */
 
-  lightboxClose.addEventListener('click', closeLightbox);
+// Volumen inicial: 65 %
+music.volume = 0.65;
+
+volumeControl.value = 0.65;
 
 
-  // CERRAR AL TOCAR FUERA DE LA FOTOGRAFÍA
+// Memoria del último volumen antes de silenciar
+let previousVolume = 0.65;
 
-  lightbox.addEventListener('click', (event) => {
 
-    if (event.target === lightbox) {
+// Evitar saltos inesperados durante la carga
+music.preload = "metadata";
 
-      closeLightbox();
+
+/* =============================================
+   6. FORMATO DEL TIEMPO
+============================================= */
+
+function formatTime(time) {
+
+    if (!Number.isFinite(time)) {
+        return "0:00";
+    }
+
+    const minutes = Math.floor(time / 60);
+
+    const seconds = Math.floor(time % 60);
+
+    return `${minutes}:${String(seconds).padStart(2, "0")}`;
+
+}
+
+
+/* =============================================
+   7. ACTUALIZAR BOTÓN DE REPRODUCCIÓN
+============================================= */
+
+function updatePlayButton() {
+
+    if (music.paused) {
+
+        playIcon.classList.remove("hidden");
+
+        pauseIcon.classList.add("hidden");
+
+        playPauseButton.setAttribute(
+            "aria-label",
+            "Reproducir música"
+        );
+
+        playPauseButton.setAttribute(
+            "title",
+            "Reproducir música"
+        );
+
+        musicPlayer.classList.remove("is-playing");
+
+    } else {
+
+        playIcon.classList.add("hidden");
+
+        pauseIcon.classList.remove("hidden");
+
+        playPauseButton.setAttribute(
+            "aria-label",
+            "Pausar música"
+        );
+
+        playPauseButton.setAttribute(
+            "title",
+            "Pausar música"
+        );
+
+        musicPlayer.classList.add("is-playing");
 
     }
 
-  });
+}
 
 
-  // CERRAR CON LA TECLA ESCAPE
+/* =============================================
+   8. ESTADO DEL REPRODUCTOR
+============================================= */
 
-  document.addEventListener('keydown', (event) => {
+function updatePlayerStatus() {
+
+    if (music.error) {
+
+        playerStatus.textContent = "ERROR AL CARGAR EL AUDIO";
+
+        return;
+
+    }
+
+    if (music.paused) {
+
+        if (music.currentTime > 0) {
+
+            playerStatus.textContent = "EN PAUSA";
+
+        } else {
+
+            playerStatus.textContent = "LISTA PARA REPRODUCIR";
+
+        }
+
+    } else {
+
+        playerStatus.textContent = "REPRODUCIENDO";
+
+    }
+
+}
+
+
+/* =============================================
+   9. REPRODUCIR MÚSICA
+============================================= */
+
+async function playMusic() {
+
+    try {
+
+        const playPromise = music.play();
+
+        if (playPromise !== undefined) {
+
+            await playPromise;
+
+        }
+
+        updatePlayButton();
+
+        updatePlayerStatus();
+
+    } catch (error) {
+
+        updatePlayButton();
+
+        playerStatus.textContent = "TOCA PARA REPRODUCIR";
+
+        console.warn(
+            "No fue posible iniciar la música automáticamente:",
+            error
+        );
+
+    }
+
+}
+
+
+/* =============================================
+   10. PAUSAR Y REANUDAR
+============================================= */
+
+function toggleMusic() {
+
+    if (music.paused) {
+
+        playMusic();
+
+    } else {
+
+        music.pause();
+
+    }
+
+}
+
+
+playPauseButton.addEventListener("click", toggleMusic);
+
+
+/* =============================================
+   11. ACTUALIZAR TIEMPOS Y PROGRESO
+============================================= */
+
+function updateProgress() {
+
+    const duration = music.duration;
+
+    const currentTime = music.currentTime;
+
+
+    currentTimeDisplay.textContent = formatTime(currentTime);
+
+    if (Number.isFinite(duration) && duration > 0) {
+
+        const progress = (currentTime / duration) * 100;
+
+        progressBar.value = progress;
+
+        progressBar.style.background =
+            `linear-gradient(to right, #789bb6 ${progress}%, #dce6ed ${progress}%)`;
+
+        durationDisplay.textContent = formatTime(duration);
+
+    } else {
+
+        progressBar.value = 0;
+
+        durationDisplay.textContent = "0:00";
+
+    }
+
+}
+
+
+// Cuando el audio carga sus datos
+music.addEventListener("loadedmetadata", updateProgress);
+
+
+// Mientras se reproduce
+music.addEventListener("timeupdate", updateProgress);
+
+
+/* =============================================
+   12. ADELANTAR Y RETROCEDER CANCIÓN
+============================================= */
+
+progressBar.addEventListener("input", () => {
 
     if (
-      event.key === 'Escape' &&
-      lightbox.classList.contains('open')
+        Number.isFinite(music.duration) &&
+        music.duration > 0
     ) {
 
-      closeLightbox();
+        const percentage = Number(progressBar.value);
+
+        music.currentTime =
+            (percentage / 100) * music.duration;
+
+        updateProgress();
 
     }
 
-  });
+});
 
 
+/* =============================================
+   13. CONTROL DE VOLUMEN
+============================================= */
 
-  // BLOQUEAR EL DESPLAZAMIENTO AL INICIO
+function updateVolumeDisplay() {
 
-  document.body.classList.add('locked');
+    const volume = music.muted ? 0 : music.volume;
 
-  updateMusicButton();
+    volumePercentage.textContent =
+        `${Math.round(volume * 100)}%`;
 
 
-})();
+    volumeControl.style.background =
+        `linear-gradient(to right, #789bb6 ${volume * 100}%, #dce6ed ${volume * 100}%)`;
+
+
+    muteButton.textContent = music.muted || music.volume === 0
+        ? "×"
+        : "♫";
+
+
+    muteButton.setAttribute(
+        "aria-label",
+        music.muted || music.volume === 0
+            ? "Activar sonido"
+            : "Silenciar música"
+    );
+
+    muteButton.setAttribute(
+        "title",
+        music.muted || music.volume === 0
+            ? "Activar sonido"
+            : "Silenciar música"
+    );
+
+}
+
+
+// Escuchar cambios del volumen
+volumeControl.addEventListener("input", () => {
+
+    const newVolume = Number(volumeControl.value);
+
+    music.volume = newVolume;
+
+    music.muted = newVolume === 0;
+
+    if (newVolume > 0) {
+
+        previousVolume = newVolume;
+
+    }
+
+    updateVolumeDisplay();
+
+});
+
+
+/* =============================================
+   14. SILENCIAR Y ACTIVAR SONIDO
+============================================= */
+
+muteButton.addEventListener("click", () => {
+
+    if (music.muted || music.volume === 0) {
+
+        music.muted = false;
+
+        if (music.volume === 0) {
+
+            music.volume = previousVolume || 0.65;
+
+            volumeControl.value = music.volume;
+
+        }
+
+    } else {
+
+        previousVolume = music.volume;
+
+        music.muted = true;
+
+    }
+
+    updateVolumeDisplay();
+
+});
+
+
+/* =============================================
+   15. EVENTOS DEL AUDIO
+============================================= */
+
+music.addEventListener("play", () => {
+
+    updatePlayButton();
+
+    updatePlayerStatus();
+
+});
+
+
+music.addEventListener("pause", () => {
+
+    updatePlayButton();
+
+    updatePlayerStatus();
+
+});
+
+
+music.addEventListener("volumechange", updateVolumeDisplay);
+
+
+music.addEventListener("ended", () => {
+
+    updateProgress();
+
+    // El audio también tiene loop en HTML.
+    // Este evento actualiza la interfaz si termina.
+
+});
+
+
+music.addEventListener("error", () => {
+
+    playerStatus.textContent = "ERROR AL CARGAR EL AUDIO";
+
+    updatePlayButton();
+
+});
+
+
+/* =============================================
+   16. INICIALIZACIÓN
+============================================= */
+
+updatePlayButton();
+
+updateVolumeDisplay();
+
+updatePlayerStatus();
+
+updateProgress();
