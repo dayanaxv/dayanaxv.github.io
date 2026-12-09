@@ -1,42 +1,40 @@
-/* =========================================
+/* ==========================================
+   MODIFICACIÓN 6
    CONFIGURACIÓN GENERAL
-========================================= */
-
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap');
+========================================== */
 
 :root {
-    --blue: #688ba8;
-    --blue-dark: #496982;
-    --blue-light: #eaf2f8;
-    --blue-pale: #f5f9fc;
-    --silver: #d5e0e8;
-    --gold: #c5aa7b;
-    --text: #65798b;
-    --white: #ffffff;
-
-    --serif: 'Cormorant Garamond', Georgia, serif;
-    --sans: 'Montserrat', Arial, sans-serif;
+    --azul: #a9c4df;
+    --azul-oscuro: #617f9f;
+    --azul-claro: #eaf1f8;
+    --plata: #c7cbd1;
+    --blanco: #ffffff;
+    --texto: #536477;
+    --dorado: #b6a17e;
+    --verde-player: #1db954;
 }
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-}
-
-html {
     scroll-behavior: smooth;
 }
 
 body {
-    font-family: var(--sans);
-    background: #f8fafc;
-    color: var(--text);
+    font-family: 'Montserrat', sans-serif;
+    background: #f8f9fb;
+    color: var(--texto);
     overflow-x: hidden;
 }
 
-body.no-scroll {
-    overflow: hidden;
+img {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    text-decoration: none;
 }
 
 button,
@@ -44,1545 +42,1209 @@ input {
     font: inherit;
 }
 
-button {
-    -webkit-tap-highlight-color: transparent;
-}
-
-.page-shell {
-    width: 100%;
-    max-width: 100%;
+.seccion {
+    position: relative;
+    padding: 95px 22px;
+    text-align: center;
     overflow: hidden;
 }
 
+h1,
+h2,
+h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 500;
+}
 
-/* =========================================
-   INTRODUCCIÓN Y PUERTAS
-========================================= */
+h2 {
+    color: var(--azul-oscuro);
+    font-size: clamp(38px, 6vw, 55px);
+    margin-bottom: 18px;
+}
 
-.opening-screen {
+.etiqueta {
+    color: var(--dorado);
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 10px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.adorno-titulo {
+    color: var(--dorado);
+    font-size: 22px;
+    letter-spacing: 10px;
+    margin: 20px 0 30px;
+}
+
+.separador {
+    width: 65px;
+    height: 1px;
+    background: var(--plata);
+    margin: 40px auto;
+}
+
+
+/* ==========================================
+   PORTADA Y SOBRE INTERACTIVO
+========================================== */
+
+.pantalla-inicial {
     position: fixed;
     inset: 0;
     z-index: 1000;
-
     display: flex;
     justify-content: center;
     align-items: center;
+    overflow-y: auto;
+    padding: 30px 18px;
+    text-align: center;
 
     background:
-        radial-gradient(
-            circle at center,
-            #ffffff 0%,
-            #f1f7fb 55%,
-            #dce9f2 100%
-        );
+        linear-gradient(
+            rgba(231, 239, 248, .92),
+            rgba(248, 249, 251, .97)
+        ),
+        url("../imagenes/1.jpeg") center/cover no-repeat;
 
     transition:
         opacity 1s ease,
         visibility 1s ease;
 }
 
-.opening-screen.is-open {
+.pantalla-inicial.oculta {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
 }
 
-.opening-content {
-    width: 100%;
-    max-width: 500px;
-    padding: 25px;
-    text-align: center;
+.sobre-contenedor {
+    width: min(100%, 470px);
+    margin: auto;
+    padding: 20px 10px;
+    animation: aparecer 1.2s ease both;
 }
 
-.opening-subtitle {
-    color: var(--gold);
-    font-size: 9px;
-    letter-spacing: 4px;
-    font-weight: 600;
-}
-
-.opening-content h1 {
-    margin: 16px 0 3px;
-    color: var(--blue-dark);
-    font-family: var(--serif);
-    font-size: clamp(50px, 12vw, 75px);
-    font-weight: 400;
-}
-
-.opening-name {
-    margin-bottom: 30px;
-    color: #8499aa;
-    font-family: var(--serif);
-    font-size: 23px;
-    font-style: italic;
-}
-
-.door-stage {
-    position: relative;
-
-    width: min(310px, 85%);
-    height: 210px;
-
-    margin: 0 auto 30px;
-
-    display: flex;
-
-    perspective: 1000px;
-}
-
-.door {
-    position: relative;
-
-    width: 50%;
-    height: 100%;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    background:
-        linear-gradient(
-            145deg,
-            #dceaf4,
-            #f9fcfe 50%,
-            #c9dce9
-        );
-
-    border: 1px solid #bdcedb;
-
-    box-shadow:
-        inset 0 0 18px rgba(91, 126, 151, 0.12),
-        0 6px 20px rgba(91, 126, 151, 0.08);
-
-    transition:
-        transform 1.6s cubic-bezier(.77, 0, .18, 1);
-}
-
-.door-left {
-    transform-origin: left center;
-    border-right: 1px solid #b9cbd8;
-}
-
-.door-right {
-    transform-origin: right center;
-    border-left: 1px solid #b9cbd8;
-}
-
-.opening-screen.is-open .door-left {
-    transform: rotateY(-105deg);
-}
-
-.opening-screen.is-open .door-right {
-    transform: rotateY(105deg);
-}
-
-.door-symbol {
-    color: var(--gold);
-    font-size: 38px;
-}
-
-.door-line {
-    position: absolute;
-    top: 12px;
-    bottom: 12px;
-    width: 75%;
-    border: 1px solid rgba(104, 139, 168, 0.35);
-    pointer-events: none;
-}
-
-.enter-button {
-    padding: 15px 27px;
-
-    border: 1px solid var(--blue);
-    background: var(--blue-dark);
-
-    color: white;
+.sobre-etiqueta {
+    display: block;
+    color: var(--dorado);
     font-size: 10px;
-    letter-spacing: 2px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
 
+.sobre-titulo {
+    color: var(--azul-oscuro);
+    font-size: clamp(45px, 10vw, 67px);
+    margin-bottom: 0;
+}
+
+.sobre-nombre {
+    color: var(--azul-oscuro);
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(38px, 8vw, 52px);
+    margin: 0 0 12px;
+}
+
+.sobre-instruccion {
+    color: #8292a4;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 28px;
+}
+
+.sobre-boton {
+    display: block;
+    width: min(100%, 340px);
+    margin: 0 auto;
+    padding: 0;
+    border: 0;
+    background: transparent;
     cursor: pointer;
-
-    transition: all .3s ease;
+    -webkit-tap-highlight-color: transparent;
 }
 
-.enter-button:hover {
-    background: white;
-    color: var(--blue-dark);
-}
-
-.enter-button span {
-    margin-left: 10px;
-    color: var(--gold);
-}
-
-.opening-footer {
-    margin-top: 23px;
-    color: #8b9dad;
-    font-family: var(--serif);
-    font-size: 18px;
-    font-style: italic;
-}
-
-
-/* =========================================
-   PORTADA
-========================================= */
-
-.hero {
+.sobre {
     position: relative;
-
     width: 100%;
-    min-height: 740px;
-    height: 100svh;
-    max-height: 950px;
+    aspect-ratio: 1.55 / 1;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    filter: drop-shadow(0 15px 18px rgba(66, 91, 119, .17));
+    animation: flotarSobre 3s ease-in-out infinite;
+}
 
+.sobre-cuerpo {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border: 1px solid #c3d2e1;
+    border-radius: 7px;
+    background: linear-gradient(145deg, #fdfefe, #dce8f3);
+}
+
+.sobre-solapa {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    background: linear-gradient(145deg, #d4e2ef, #a9c4df);
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+    transform-origin: top center;
+    transition: transform .9s ease;
+    backface-visibility: hidden;
+}
+
+.sobre-lado {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+}
+
+.sobre-lado.izquierdo {
+    background: linear-gradient(45deg, #e8eff6, #cbdbea);
+    clip-path: polygon(0 0, 53% 58%, 0 100%);
+}
+
+.sobre-lado.derecho {
+    background: linear-gradient(315deg, #e8eff6, #cbdbea);
+    clip-path: polygon(100% 0, 47% 58%, 100% 100%);
+}
+
+.sobre-bajo {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    background: linear-gradient(0deg, #d7e4f0, #eef3f8);
+    clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+}
+
+.sello {
+    position: absolute;
+    z-index: 5;
+    top: 42%;
+    left: 50%;
+    width: 54px;
+    height: 54px;
     display: flex;
     justify-content: center;
     align-items: center;
-
-    overflow: hidden;
-
-    background: #8da9bd;
-}
-
-.hero-image {
-    position: absolute;
-    inset: 0;
-
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-    object-position: center;
-}
-
-.hero-overlay {
-    position: absolute;
-    inset: 0;
-
-    background:
-        linear-gradient(
-            to bottom,
-            rgba(31, 52, 70, 0.22),
-            rgba(31, 52, 70, 0.43)
-        );
-}
-
-.hero-content {
-    position: relative;
-    z-index: 2;
-
-    width: 100%;
-    padding: 30px;
-
-    text-align: center;
+    transform: translate(-50%, -50%);
+    border: 2px solid #f4e8d3;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #c8b28f, #a88e69);
     color: white;
+    font-family: 'Great Vibes', cursive;
+    font-size: 30px;
+    box-shadow: 0 3px 10px rgba(0,0,0,.15);
+    transition: opacity .4s ease;
 }
 
-.hero-overline {
-    font-size: 9px;
-    letter-spacing: 4px;
-    font-weight: 500;
-}
-
-.hero-intro {
-    margin-top: 50px;
-
-    font-family: var(--serif);
-    font-size: 25px;
-    font-style: italic;
-}
-
-.hero-content h1 {
-    margin: 5px 0;
-
-    font-family: var(--serif);
-    font-size: clamp(55px, 13vw, 100px);
-    font-weight: 400;
-    line-height: 1;
-}
-
-.hero-ornament {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 15px;
-
-    margin: 20px 0;
-
-    color: #efddbd;
-    font-size: 24px;
-}
-
-.hero-ornament span {
-    width: 55px;
-    height: 1px;
-    background: rgba(255, 255, 255, .7);
-}
-
-.hero-content h2 {
-    font-family: var(--serif);
-    font-size: clamp(50px, 12vw, 85px);
-    font-style: italic;
-    font-weight: 400;
-}
-
-.hero-date {
-    margin-top: 20px;
-
+.sobre-texto {
+    position: absolute;
+    z-index: 6;
+    bottom: 12%;
+    left: 0;
+    width: 100%;
+    color: #7189a2;
     font-size: 10px;
-    letter-spacing: 5px;
-}
-
-.hero-bottom {
-    position: absolute;
-    bottom: 30px;
-
-    z-index: 2;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-
-    color: white;
-    font-size: 8px;
     letter-spacing: 2px;
+    text-transform: uppercase;
 }
 
-.scroll-arrow {
-    font-size: 20px;
-    animation: scrollDown 1.6s infinite;
+.sobre-ayuda {
+    margin-top: 25px;
+    color: #7c8da0;
+    font-size: 10px;
+    letter-spacing: 1px;
+    line-height: 1.7;
 }
 
-@keyframes scrollDown {
+.pantalla-inicial.abriendo .sobre-solapa {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.pantalla-inicial.abriendo .sello {
+    opacity: 0;
+}
+
+.pantalla-inicial.abriendo .sobre {
+    animation: abrirSobre .9s ease forwards;
+}
+
+@keyframes abrirSobre {
+    0% {
+        transform: scale(1);
+    }
+
+    100% {
+        transform: scale(1.12);
+        opacity: .5;
+    }
+}
+
+@keyframes flotarSobre {
     0%, 100% {
         transform: translateY(0);
     }
 
     50% {
-        transform: translateY(7px);
+        transform: translateY(-8px);
     }
 }
 
 
-/* =========================================
-   ESPACIADO GENERAL
-========================================= */
-
-.section-spacing {
-    padding: 90px 22px;
-    text-align: center;
-}
-
-.section-subtitle {
-    color: var(--gold);
-    font-size: 9px;
-    font-weight: 600;
-    letter-spacing: 3px;
-}
-
-.small-ornament {
-    margin-top: 20px;
-    color: var(--gold);
-    font-size: 25px;
-}
-
-section h2 {
-    color: var(--blue-dark);
-    font-family: var(--serif);
-    font-size: clamp(37px, 8vw, 52px);
-    font-weight: 500;
-    line-height: 1.1;
-}
-
-
-/* =========================================
-   BIENVENIDA
-========================================= */
-
-.welcome-section {
-    background: white;
-}
-
-.welcome-section h2 {
-    margin-top: 15px;
-}
-
-.welcome-message {
-    max-width: 550px;
-
-    margin: 28px auto 0;
-
-    color: #778b9b;
-    font-size: 12px;
-    line-height: 2.2;
-    font-weight: 400;
-}
-
-.welcome-signature {
-    margin-top: 25px;
-
-    color: var(--blue);
-    font-family: var(--serif);
-    font-size: 24px;
-    font-style: italic;
-}
-
-
-/* =========================================
-   REPRODUCTOR MUSICAL INTEGRADO
-========================================= */
-
-.music-section {
-    padding: 25px 20px 90px;
-    background: #ffffff;
-    text-align: center;
-}
-
-.music-card {
-    max-width: 520px;
-
-    margin: 0 auto;
-    padding: 42px 30px;
-
-    background: linear-gradient(
-        145deg,
-        #f7fbfe,
-        #e8f1f7
-    );
-
-    border: 1px solid #d1e0eb;
-
-    box-shadow:
-        0 12px 35px rgba(80, 110, 140, .07);
-}
-
-.music-decoration,
-.music-bottom-ornament {
-    color: var(--gold);
-    font-size: 25px;
-}
-
-.music-card h2 {
-    margin: 12px 0;
-
-    color: var(--blue-dark);
-    font-family: var(--serif);
-    font-size: 38px;
-    font-style: italic;
-}
-
-.music-description {
-    max-width: 350px;
-
-    margin: 0 auto 28px;
-
-    font-size: 11px;
-    line-height: 1.9;
-    color: #718395;
-}
-
-.music-controls {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-
-    padding: 16px;
-
-    background: rgba(255, 255, 255, .85);
-    border: 1px solid #e0eaf1;
-}
-
-.music-disc {
-    width: 45px;
-    height: 45px;
-    flex-shrink: 0;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    border-radius: 50%;
-
-    background: linear-gradient(
-        145deg,
-        #789bb6,
-        #496982
-    );
-
-    border: 4px solid #dceaf5;
-
-    color: white;
-    font-size: 20px;
-}
-
-.music-disc.playing {
-    animation: rotateDisc 4s linear infinite;
-}
-
-.music-info {
-    flex: 1;
-    min-width: 0;
-    text-align: left;
-}
-
-.music-info h3 {
-    color: var(--blue-dark);
-    font-family: var(--serif);
-    font-size: 19px;
-    font-weight: 600;
-}
-
-.music-info p {
-    margin-top: 5px;
-
-    font-size: 8px;
-    letter-spacing: 1px;
-    color: #91a5b5;
-}
-
-.play-button {
-    flex-shrink: 0;
-
-    width: 42px;
-    height: 42px;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-
-    border: none;
-    border-radius: 50%;
-
-    background: #688ba8;
-    color: white;
-
-    font-size: 15px;
-    cursor: pointer;
-
-    transition: transform .25s ease;
-}
-
-.play-button:hover {
-    transform: scale(1.08);
-}
-
-.music-progress {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-
-    margin-top: 20px;
-}
-
-.music-progress span,
-.music-volume span {
-    font-size: 9px;
-    color: #74889a;
-    font-variant-numeric: tabular-nums;
-}
-
-.music-progress input,
-.music-volume input {
-    flex: 1;
-    min-width: 0;
-
-    height: 4px;
-
-    appearance: none;
-    -webkit-appearance: none;
-
-    border: none;
-    border-radius: 10px;
-
-    outline: none;
-
-    background: #dce6ed;
-    cursor: pointer;
-}
-
-.music-progress input::-webkit-slider-thumb,
-.music-volume input::-webkit-slider-thumb {
-    appearance: none;
-    -webkit-appearance: none;
-
-    width: 11px;
-    height: 11px;
-
-    border-radius: 50%;
-
-    background: #688ba8;
-    border: 2px solid white;
-
-    box-shadow: 0 1px 4px rgba(0, 0, 0, .18);
-}
-
-.music-progress input::-moz-range-thumb,
-.music-volume input::-moz-range-thumb {
-    width: 9px;
-    height: 9px;
-
-    border-radius: 50%;
-
-    background: #688ba8;
-    border: 2px solid white;
-
-    cursor: pointer;
-}
-
-.music-volume {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-
-    max-width: 220px;
-
-    margin: 18px auto 0;
-    padding-top: 13px;
-
-    border-top: 1px solid #e0eaf1;
-}
-
-.music-volume button {
-    border: none;
-    background: transparent;
-
-    color: #688ba8;
-    font-size: 18px;
-
-    cursor: pointer;
-}
-
-.music-bottom-ornament {
-    margin-top: 25px;
-}
-
-.hidden {
-    display: none !important;
-}
-
-@keyframes rotateDisc {
-    from {
-        transform: rotate(0deg);
-    }
-
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-
-/* =========================================
-   CUENTA REGRESIVA
-========================================= */
-
-.countdown-section {
-    background:
-        linear-gradient(
-            145deg,
-            #eaf2f8,
-            #f7fbfe
-        );
-}
-
-.countdown-section h2 {
-    margin-top: 15px;
-}
-
-.countdown-intro {
-    margin-top: 18px;
-
-    color: #8295a5;
-    font-size: 11px;
-    line-height: 1.8;
-}
-
-.countdown-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 12px;
-
-    max-width: 520px;
-
-    margin: 38px auto 0;
-}
-
-.countdown-item {
-    width: 105px;
-    min-height: 105px;
-
+/* ==========================================
+   HERO / PRESENTACIÓN
+========================================== */
+
+.hero {
+    min-height: 100vh;
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-
-    background: white;
-    border: 1px solid #dce7ef;
-
-    box-shadow:
-        0 5px 20px rgba(90, 120, 145, .06);
+    background:
+        radial-gradient(
+            circle at top,
+            #ffffff 0%,
+            #edf3f9 55%,
+            #dce8f3 100%
+        );
+    padding-top: 90px;
+    padding-bottom: 85px;
 }
 
-.countdown-item span {
-    color: var(--blue-dark);
-    font-family: var(--serif);
-    font-size: 43px;
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    border: 1px solid rgba(182,161,126,.35);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.hero::before {
+    top: -130px;
+    left: -110px;
+}
+
+.hero::after {
+    bottom: -150px;
+    right: -100px;
+}
+
+.texto-superior {
+    color: var(--dorado);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 10px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+.nombre-principal {
+    color: var(--azul-oscuro);
+    font-size: clamp(60px, 11vw, 100px);
+    line-height: .85;
+}
+
+.nombre-principal span {
+    display: block;
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(62px, 12vw, 105px);
+    font-weight: 400;
+    margin-top: 15px;
+}
+
+.texto-xv {
+    margin: 20px 0 25px;
+    color: var(--dorado);
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    font-size: 12px;
+}
+
+.marco-foto-principal {
+    width: min(68vw, 310px);
+    height: min(85vw, 390px);
+    padding: 9px;
+    border: 1px solid var(--dorado);
+    border-radius: 180px 180px 12px 12px;
+    background: rgba(255,255,255,.6);
+    box-shadow: 0 15px 40px rgba(79,104,131,.13);
+    transition: transform .5s ease;
+}
+
+.marco-foto-principal:hover {
+    transform: translateY(-6px) rotate(1deg);
+}
+
+.marco-foto-principal img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 170px 170px 7px 7px;
+}
+
+.frase-hero {
+    max-width: 420px;
+    margin: 30px auto 25px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    line-height: 1.6;
+    color: #68798b;
+}
+
+.fecha-hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    color: var(--azul-oscuro);
+    margin-top: 30px;
+}
+
+.fecha-hero > span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 60px;
     line-height: 1;
 }
 
-.countdown-item small {
-    margin-top: 9px;
+.fecha-hero div {
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    gap: 4px;
+}
 
-    color: #91a5b5;
+.fecha-hero strong {
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.fecha-hero small {
+    letter-spacing: 2px;
+    font-size: 11px;
+}
+
+.flecha-bajar {
+    margin-top: 28px;
+    color: var(--azul-oscuro);
+    font-size: 28px;
+    animation: flotar 2s infinite;
+}
+
+.adorno-flotante {
+    position: absolute;
+    color: rgba(182,161,126,.55);
+    font-size: 42px;
+    pointer-events: none;
+    animation: flotar 4s ease-in-out infinite;
+}
+
+.adorno-a {
+    top: 15%;
+    right: 12%;
+}
+
+.adorno-b {
+    bottom: 20%;
+    left: 10%;
+    animation-delay: .8s;
+}
+
+.adorno-c {
+    top: 45%;
+    left: 7%;
+    font-size: 25px;
+    animation-delay: 1.3s;
+}
+
+@keyframes flotar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(9px);
+    }
+}
+
+
+/* ==========================================
+   REPRODUCTOR MUSICAL ESTILO SPOTIFY
+========================================== */
+
+.spotify-player {
+    width: min(100%, 430px);
+    margin: 12px auto 0;
+    padding: 19px;
+    border-radius: 17px;
+    background: #17212b;
+    color: white;
+    text-align: left;
+    box-shadow: 0 15px 35px rgba(30,47,65,.2);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.spotify-player:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 19px 40px rgba(30,47,65,.25);
+}
+
+.spotify-encabezado {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.spotify-portada {
+    width: 58px;
+    height: 58px;
+    flex-shrink: 0;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #30475c;
+}
+
+.spotify-portada img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.spotify-info {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.spotify-etiqueta {
+    color: #a8c7df;
     font-size: 8px;
     letter-spacing: 1.5px;
-}
-
-.countdown-message {
-    margin-top: 28px;
-
-    color: var(--blue);
-    font-family: var(--serif);
-    font-size: 22px;
-    font-style: italic;
-}
-
-.countdown-ornament {
-    margin-top: 25px;
-    color: var(--gold);
-    font-size: 22px;
-}
-
-
-/* =========================================
-   PADRES Y PADRINOS
-========================================= */
-
-.family-section {
-    background: white;
-}
-
-.family-section > h2 {
-    margin: 15px 0 30px;
-}
-
-.family-card {
-    width: 100%;
-    max-width: 480px;
-
-    margin: 0 auto;
-    padding: 35px 20px;
-
-    background: #f7fafc;
-    border: 1px solid #e0e9f0;
-}
-
-.family-label {
-    color: var(--gold);
-    font-size: 8px;
     font-weight: 600;
-    letter-spacing: 3px;
 }
 
-.family-card h3 {
-    margin-top: 12px;
+.spotify-info strong {
+    font-size: 13px;
+    font-weight: 600;
+    color: white;
+}
 
-    color: var(--blue-dark);
-    font-family: var(--serif);
+.spotify-info small {
+    color: #aab5bf;
+    font-size: 10px;
+}
+
+.spotify-nota {
+    color: var(--verde-player);
     font-size: 25px;
-    font-weight: 500;
+    padding: 0 7px;
 }
 
-.family-divider {
-    margin: 23px 0;
-
-    color: var(--gold);
-    font-size: 20px;
+.spotify-controles {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 20px;
 }
 
-.family-ornament {
-    margin: 35px 0;
-
-    color: var(--gold);
-    font-size: 35px;
+.tiempo {
+    color: #aab5bf;
+    font-size: 9px;
+    min-width: 27px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
 }
 
-
-/* =========================================
-   EVENTOS
-========================================= */
-
-.event-section {
-    background: var(--blue-pale);
+.barra-progreso {
+    flex: 1;
+    width: 100%;
+    height: 4px;
+    appearance: none;
+    -webkit-appearance: none;
+    border-radius: 10px;
+    outline: none;
+    cursor: pointer;
+    background: #53616e;
 }
 
-.event-section h2 {
-    margin-top: 15px;
+.barra-progreso::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--verde-player);
 }
 
-.event-date {
+.barra-progreso::-moz-range-thumb {
+    width: 11px;
+    height: 11px;
+    border: none;
+    border-radius: 50%;
+    background: var(--verde-player);
+}
+
+.spotify-botones {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 15px;
+    position: relative;
+    min-height: 48px;
+    margin-top: 9px;
+}
 
+.boton-reproducir {
+    width: 43px;
+    height: 43px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    border-radius: 50%;
+    background: var(--verde-player);
+    color: #102017;
+    font-size: 17px;
+    cursor: pointer;
+    transition: transform .2s ease, background .2s ease;
+}
+
+.boton-reproducir:hover {
+    background: #32d36c;
+    transform: scale(1.08);
+}
+
+#iconoMusica {
+    margin-left: 2px;
+}
+
+.control-volumen {
+    position: absolute;
+    right: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #d2d9df;
+    font-size: 15px;
+}
+
+.control-volumen input {
+    width: 75px;
+    height: 4px;
+    appearance: none;
+    -webkit-appearance: none;
+    background: #53616e;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.control-volumen input::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: white;
+}
+
+.control-volumen input::-moz-range-thumb {
+    width: 10px;
+    height: 10px;
+    border: none;
+    border-radius: 50%;
+    background: white;
+}
+
+.spotify-mensaje {
+    color: #aab5bf;
+    font-size: 9px;
+    text-align: center;
+    margin-top: 7px;
+    letter-spacing: .3px;
+}
+
+
+/* ==========================================
+   INVITACIÓN
+========================================== */
+
+.invitacion {
+    background: white;
+}
+
+.texto-invitacion {
+    max-width: 650px;
+    margin: 0 auto 20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 23px;
+    line-height: 1.7;
+    color: #69798b;
+}
+
+.texto-invitacion.destacado {
+    color: var(--azul-oscuro);
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   PADRES Y PADRINOS
+========================================== */
+
+.familia {
+    background: var(--azul-claro);
+}
+
+.familia-nombres {
+    margin: 25px auto;
+}
+
+.familia-nombres p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(24px, 5vw, 32px);
+    color: var(--azul-oscuro);
+}
+
+.familia-nombres span {
+    display: block;
+    color: var(--dorado);
+    font-family: 'Great Vibes', cursive;
+    font-size: 35px;
+    margin: 5px 0;
+}
+
+.frase-familia {
+    max-width: 480px;
+    margin: 25px auto 0;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   SEGUNDA FOTOGRAFÍA
+========================================== */
+
+.foto-especial {
+    background: white;
+}
+
+.foto-marco-secundario {
+    width: min(75vw, 350px);
+    height: min(100vw, 440px);
+    margin: 0 auto;
+    padding: 10px;
+    border: 1px solid var(--dorado);
+    background: #fff;
+    box-shadow: 0 15px 40px rgba(79,104,131,.13);
+    transform: rotate(-2deg);
+    transition: transform .5s ease;
+}
+
+.foto-marco-secundario:hover {
+    transform: rotate(0deg) scale(1.02);
+}
+
+.foto-marco-secundario img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.frase-foto {
+    max-width: 480px;
+    margin: 40px auto 0;
+    font-family: 'Great Vibes', cursive;
+    font-size: 34px;
+    color: var(--azul-oscuro);
+}
+
+
+/* ==========================================
+   CUENTA REGRESIVA
+========================================== */
+
+.cuenta-regresiva {
+    background: linear-gradient(135deg, #dce8f3, #f5f7fa);
+}
+
+.contador {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 13px;
     margin: 35px auto;
 }
 
-.event-day {
-    color: var(--blue-dark);
-    font-family: var(--serif);
-    font-size: 85px;
-    line-height: .9;
-}
-
-.event-date-info {
+.contador-caja {
+    width: 105px;
+    min-height: 105px;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 5px;
-
-    color: var(--blue);
-    font-size: 12px;
-    letter-spacing: 3px;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid rgba(255,255,255,.9);
+    background: rgba(255,255,255,.65);
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(79,104,131,.07);
 }
 
-.event-card {
-    width: 100%;
-    max-width: 440px;
-
-    margin: 20px auto;
-    padding: 38px 25px;
-
-    background: white;
-    border: 1px solid #dce7ef;
-
-    box-shadow:
-        0 8px 25px rgba(80, 110, 140, .05);
+.contador-caja span {
+    color: var(--azul-oscuro);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 39px;
 }
 
-.event-icon {
-    color: var(--gold);
-    font-size: 26px;
+.contador-caja small {
+    color: var(--dorado);
+    font-size: 9px;
+    letter-spacing: 1px;
 }
 
-.event-label {
-    margin-top: 15px;
-
-    color: var(--gold);
-    font-size: 8px;
-    letter-spacing: 3px;
-    font-weight: 600;
-}
-
-.event-card h3 {
-    margin-top: 12px;
-
-    color: var(--blue-dark);
-    font-family: var(--serif);
-    font-size: 31px;
-    font-weight: 500;
-}
-
-.event-time {
-    margin-top: 12px;
-
-    color: var(--blue);
-    font-size: 13px;
+.fecha-contador {
+    color: var(--azul-oscuro);
     letter-spacing: 2px;
-}
-
-.event-divider {
-    width: 45px;
-    height: 1px;
-
-    margin: 23px auto;
-
-    background: var(--gold);
-}
-
-.event-location {
-    color: #7d91a1;
     font-size: 11px;
-    line-height: 2;
 }
 
 
-/* =========================================
-   VESTIMENTA
-========================================= */
+/* ==========================================
+   CEREMONIA Y RECEPCIÓN
+========================================== */
 
-.dresscode-section {
+.evento {
     background: white;
 }
 
-.dresscode-icon {
-    margin: 22px 0 10px;
-
-    color: var(--gold);
-    font-size: 35px;
+.recepcion {
+    background: var(--azul-claro);
 }
 
-.dresscode-section h2 {
-    margin-top: 12px;
+.icono-evento {
+    color: var(--dorado);
+    font-size: 38px;
+    margin-bottom: 18px;
 }
 
-.dresscode-message {
+.evento-detalles {
+    max-width: 500px;
+    margin: 30px auto 0;
+    padding: 35px 20px;
+    border: 1px solid rgba(182,161,126,.45);
+    background: rgba(255,255,255,.6);
+}
+
+.evento-hora {
+    color: var(--dorado);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+.evento-detalles h3 {
+    color: var(--azul-oscuro);
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.evento-detalles > p:not(.evento-hora) {
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.evento-fecha {
+    margin-top: 15px;
+    color: var(--dorado);
+    letter-spacing: 1px;
+}
+
+.btn-ubicacion {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 13px 24px;
+    border: 1px solid var(--azul-oscuro);
+    border-radius: 30px;
+    color: var(--azul-oscuro);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: .3s;
+}
+
+.btn-ubicacion:hover {
+    background: var(--azul-oscuro);
+    color: white;
+}
+
+
+/* ==========================================
+   CÓDIGO DE VESTIMENTA
+========================================== */
+
+.vestimenta {
+    background: white;
+}
+
+.icono-vestimenta {
+    color: var(--dorado);
+    font-size: 48px;
+    margin: 15px 0;
+}
+
+.texto-vestimenta {
+    color: var(--azul-oscuro);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    margin-bottom: 18px;
+}
+
+.aviso-vestimenta {
     max-width: 480px;
-
-    margin: 22px auto 0;
-
-    color: #7d91a1;
-    font-size: 11px;
-    line-height: 2;
+    margin: 0 auto;
+    font-size: 13px;
+    line-height: 1.8;
 }
 
-.reserved-color {
+.colores-vestimenta {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.color-circulo {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid #d6dce3;
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);
+}
+
+.color-circulo.azul {
+    background: #a9c4df;
+}
+
+.color-circulo.plata {
+    background: #c7cbd1;
+}
+
+.color-circulo.blanco {
+    background: #fff;
+}
+
+
+/* ==========================================
+   DESPEDIDA
+========================================== */
+
+.despedida {
+    min-height: 520px;
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 12px;
-
-    margin-top: 28px;
-
-    color: var(--blue-dark);
-    font-size: 9px;
-    letter-spacing: 1.5px;
-    font-weight: 600;
-}
-
-.reserved-color-sample {
-    width: 30px;
-    height: 30px;
-
-    border-radius: 50%;
-
-    background: #b8d8f0;
-    border: 2px solid #e4edf5;
-
-    box-shadow: 0 0 0 3px white;
-}
-
-
-/* =========================================
-   CIERRE
-========================================= */
-
-.closing-section {
-    padding: 85px 25px 45px;
-
-    text-align: center;
-
     background:
         linear-gradient(
-            145deg,
-            #e6f0f7,
-            #f7fbfe
-        );
+            rgba(222,234,246,.91),
+            rgba(242,246,250,.96)
+        ),
+        url("../imagenes/fondo.jpg") center/cover no-repeat;
 }
 
-.closing-ornament {
-    color: var(--gold);
-    font-size: 28px;
+.despedida-contenido {
+    width: min(100%, 600px);
+    padding: 45px 25px;
+    border: 1px solid rgba(255,255,255,.9);
+    background: rgba(255,255,255,.55);
+    backdrop-filter: blur(5px);
 }
 
-.closing-overline {
-    margin-top: 18px;
-
-    color: var(--gold);
-    font-size: 8px;
-    letter-spacing: 3px;
+.despedida h2 {
+    font-size: clamp(48px, 8vw, 70px);
 }
 
-.closing-section h2 {
-    margin-top: 15px;
-
-    font-size: 60px;
-    font-style: italic;
+.nombre-despedida {
+    color: var(--azul-oscuro);
+    font-family: 'Great Vibes', cursive;
+    font-size: 43px;
+    margin-top: 20px;
 }
 
-.closing-message {
-    max-width: 350px;
-
-    margin: 20px auto 0;
-
-    color: #8295a5;
-    font-size: 11px;
-    line-height: 2;
+.despedida-contenido > p:not(.etiqueta):not(.nombre-despedida) {
+    max-width: 390px;
+    margin: 0 auto;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    line-height: 1.6;
 }
 
-.closing-divider {
-    width: 55px;
-    height: 1px;
-
-    margin: 30px auto;
-
-    background: var(--gold);
-}
-
-.closing-name {
-    color: var(--blue-dark);
-    font-family: var(--serif);
-    font-size: 39px;
-    font-style: italic;
-}
-
-.closing-date {
-    margin-top: 10px;
-
-    color: var(--blue);
-    font-size: 9px;
-    letter-spacing: 3px;
-}
-
-.studio-signature {
-    margin-top: 65px;
-
-    color: #9aabba;
-    font-size: 8px;
-    letter-spacing: 2px;
-}
-
-.studio-signature span {
-    color: var(--gold);
-    margin: 0 5px;
+.fecha-final {
+    display: block;
+    margin-top: 30px;
+    color: var(--dorado);
+    font-size: 12px;
+    letter-spacing: 4px;
 }
 
 
-/* =========================================
-   RESPONSIVE PARA CELULARES
-========================================= */
+/* ==========================================
+   ANIMACIONES DE SECCIONES
+========================================== */
+
+.seccion.animar-entrada {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+        opacity .8s ease,
+        transform .8s ease;
+}
+
+.seccion.animar-entrada.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ==========================================
+   DISEÑO PARA CELULARES
+========================================== */
 
 @media (max-width: 600px) {
 
-    .opening-content {
-        padding: 20px;
+    .pantalla-inicial {
+        align-items: center;
+        padding: 20px 14px;
     }
 
-    .door-stage {
-        height: 175px;
-        width: min(280px, 90%);
+    .sobre-contenedor {
+        padding: 15px 5px;
     }
 
-    .hero {
-        min-height: 650px;
-        height: 92svh;
+    .sobre-boton {
+        width: min(90%, 310px);
     }
 
-    .hero-content {
-        padding: 20px;
+    .sobre-ayuda {
+        line-height: 1.7;
     }
 
-    .hero-overline {
-        font-size: 8px;
-        letter-spacing: 2px;
-    }
-
-    .hero-intro {
-        margin-top: 35px;
-        font-size: 21px;
-    }
-
-    .hero-date {
-        font-size: 9px;
-        letter-spacing: 3px;
-    }
-
-    .section-spacing {
+    .seccion {
         padding: 70px 18px;
     }
 
-    .welcome-message {
-        font-size: 11px;
+    .nombre-principal {
+        font-size: clamp(53px, 14vw, 78px);
     }
 
-    .music-section {
-        padding: 15px 17px 70px;
+    .nombre-principal span {
+        font-size: clamp(55px, 14vw, 82px);
     }
 
-    .music-card {
-        padding: 32px 17px;
+    .marco-foto-principal {
+        width: min(75vw, 290px);
+        height: min(100vw, 350px);
     }
 
-    .music-card h2 {
-        font-size: 33px;
-    }
-
-    .music-controls {
-        gap: 9px;
-        padding: 12px;
-    }
-
-    .music-info h3 {
-        font-size: 16px;
-    }
-
-    .music-description {
-        font-size: 10px;
-    }
-
-    .countdown-container {
-        gap: 8px;
-    }
-
-    .countdown-item {
-        width: calc(50% - 8px);
-        max-width: 125px;
-        min-height: 100px;
-    }
-
-    .countdown-item span {
-        font-size: 39px;
-    }
-
-    .family-card h3 {
-        font-size: 22px;
-    }
-
-    .event-card {
-        padding: 32px 18px;
-    }
-
-    .closing-section {
-        padding-top: 70px;
-    }
-
-}
-
-
-/* =========================================
-   CELULARES MUY PEQUEÑOS
-========================================= */
-
-@media (max-width: 350px) {
-
-    .countdown-item {
-        min-height: 85px;
-    }
-
-    .countdown-item span {
-        font-size: 34px;
-    }
-
-    .music-info h3 {
-        font-size: 14px;
-    }
-
-    .play-button {
-        width: 37px;
-        height: 37px;
-    }
-
-}
-
-/* =========================================
-   CORRECCIÓN RESPONSIVE - DAYANA
-   Optimización para celulares
-========================================= */
-
-@media screen and (max-width: 600px) {
-
-    html,
-    body {
-        width: 100%;
-        max-width: 100%;
-        overflow-x: hidden;
-    }
-
-    * {
-        box-sizing: border-box;
-    }
-
-    .page-shell {
-        width: 100%;
-        max-width: 100%;
-        overflow-x: clip;
-    }
-
-    section,
-    header,
-    footer {
-        width: 100%;
-        max-width: 100%;
-    }
-
-    img {
-        max-width: 100%;
-    }
-
-
-    /* INTRODUCCIÓN */
-
-    .opening-content {
-        width: 100%;
-        padding: 20px 16px;
-    }
-
-    .opening-content h1 {
-        font-size: clamp(43px, 12vw, 62px);
-        line-height: 1;
-    }
-
-    .opening-name {
-        font-size: 21px;
-    }
-
-    .door-stage {
-        width: min(270px, 85vw);
-        height: 170px;
-    }
-
-    .enter-button {
-        max-width: 100%;
-        padding: 14px 20px;
-        font-size: 9px;
-    }
-
-
-    /* PORTADA */
-
-    .hero {
-        width: 100%;
-        height: 90svh;
-        min-height: 580px;
-        max-height: none;
-    }
-
-    .hero-image {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center center;
-    }
-
-    .hero-content {
-        width: 100%;
-        padding: 20px 15px;
-    }
-
-    .hero-overline {
-        font-size: 8px;
-        letter-spacing: 1.5px;
-        line-height: 1.8;
-    }
-
-    .hero-intro {
-        margin-top: 25px;
-        font-size: 21px;
-    }
-
-    .hero-content h1 {
-        font-size: clamp(43px, 12vw, 68px);
-        line-height: 1.05;
-    }
-
-    .hero-content h2 {
-        font-size: clamp(43px, 12vw, 65px);
-        line-height: 1.1;
-    }
-
-    .hero-date {
-        font-size: 9px;
-        letter-spacing: 2px;
-    }
-
-    .hero-bottom {
-        bottom: 22px;
-        font-size: 7px;
-    }
-
-
-    /* ESPACIADO GENERAL */
-
-    .section-spacing {
-        padding: 58px 17px;
-    }
-
-    .section-subtitle {
-        font-size: 8px;
-        letter-spacing: 2px;
-        line-height: 1.8;
-    }
-
-    section h2 {
-        font-size: clamp(32px, 9vw, 42px);
-        line-height: 1.12;
-    }
-
-
-    /* BIENVENIDA */
-
-    .welcome-section h2 {
-        max-width: 100%;
-    }
-
-    .welcome-message {
-        width: 100%;
-        max-width: 390px;
-        margin: 22px auto 0;
-        font-size: 11px;
-        line-height: 2;
-        padding: 0 3px;
-    }
-
-    .welcome-signature {
-        font-size: 23px;
-    }
-
-
-    /* REPRODUCTOR MUSICAL */
-
-    .music-section {
-        width: 100%;
-        padding: 20px 14px 58px;
-    }
-
-    .music-card {
-        width: 100%;
-        max-width: 420px;
-        margin: 0 auto;
-        padding: 28px 14px;
-    }
-
-    .music-card h2 {
-        font-size: 33px;
-        line-height: 1.1;
-    }
-
-    .music-description {
-        max-width: 300px;
-        font-size: 10px;
-        line-height: 1.8;
-    }
-
-    .music-controls {
-        width: 100%;
-        min-width: 0;
-        display: flex;
-        align-items: center;
-        gap: 9px;
-        padding: 11px 9px;
-    }
-
-    .music-disc {
-        width: 39px;
-        height: 39px;
-        flex: 0 0 39px;
-    }
-
-    .music-info {
-        flex: 1 1 auto;
-        min-width: 0;
-        overflow: hidden;
-    }
-
-    .music-info h3 {
-        font-size: 15px;
-        line-height: 1.2;
-        overflow-wrap: break-word;
-    }
-
-    .music-info p {
-        font-size: 7px;
-        letter-spacing: .7px;
-    }
-
-    .play-button {
-        width: 38px;
-        height: 38px;
-        flex: 0 0 38px;
-    }
-
-    .music-progress {
-        width: 100%;
-        gap: 6px;
-    }
-
-    .music-progress input {
-        min-width: 0;
-        width: 100%;
-    }
-
-    .music-progress span {
-        font-size: 8px;
-        white-space: nowrap;
-    }
-
-    .music-volume {
-        width: 100%;
-        max-width: 190px;
-    }
-
-
-    /* CUENTA REGRESIVA */
-
-    .countdown-container {
-        width: 100%;
-        max-width: 280px;
-        margin: 30px auto 0;
-
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
-    }
-
-    .countdown-item {
-        width: 100%;
-        max-width: none;
-        min-width: 0;
-        min-height: 95px;
-        padding: 12px 5px;
-    }
-
-    .countdown-item span {
-        font-size: 39px;
-    }
-
-    .countdown-item small {
-        font-size: 8px;
-        letter-spacing: 1px;
-    }
-
-    .countdown-message {
+    .frase-hero {
         font-size: 20px;
+        padding: 0 5px;
     }
 
-
-    /* PADRES Y PADRINOS */
-
-    .family-card {
-        width: 100%;
-        max-width: 420px;
-        padding: 28px 13px;
+    .spotify-player {
+        padding: 15px;
+        border-radius: 14px;
     }
 
-    .family-card h3 {
-        font-size: clamp(19px, 6vw, 23px);
-        line-height: 1.3;
-        overflow-wrap: anywhere;
+    .spotify-portada {
+        width: 50px;
+        height: 50px;
     }
 
-    .family-label {
-        font-size: 8px;
+    .control-volumen input {
+        width: 60px;
     }
 
-
-    /* EVENTOS */
-
-    .event-date {
-        gap: 12px;
-    }
-
-    .event-day {
-        font-size: 72px;
-    }
-
-    .event-date-info {
-        font-size: 10px;
-        letter-spacing: 2px;
-    }
-
-    .event-card {
-        width: 100%;
-        max-width: 420px;
-        padding: 30px 16px;
-    }
-
-    .event-card h3 {
-        font-size: 28px;
-        line-height: 1.2;
-    }
-
-    .event-location {
-        font-size: 11px;
-        line-height: 1.9;
-    }
-
-
-    /* VESTIMENTA */
-
-    .dresscode-message {
-        max-width: 370px;
-        font-size: 10px;
-        line-height: 1.9;
-    }
-
-    .reserved-color {
-        gap: 9px;
-        font-size: 8px;
-        letter-spacing: 1px;
-    }
-
-
-    /* CIERRE */
-
-    .closing-section {
-        width: 100%;
-        padding: 65px 18px 35px;
-    }
-
-    .closing-section h2 {
-        font-size: 51px;
-    }
-
-    .closing-message {
-        max-width: 310px;
-        font-size: 10px;
-        line-height: 1.9;
-    }
-
-    .closing-name {
-        font-size: 36px;
-    }
-
-    .studio-signature {
-        font-size: 7px;
-        letter-spacing: 1.5px;
-    }
-
-}
-
-
-/* =========================================
-   CELULARES PEQUEÑOS
-========================================= */
-
-@media screen and (max-width: 360px) {
-
-    .section-spacing {
-        padding-left: 14px;
-        padding-right: 14px;
-    }
-
-    .hero-content h1 {
-        font-size: 44px;
-    }
-
-    .hero-content h2 {
-        font-size: 45px;
-    }
-
-    .music-card {
-        padding: 25px 10px;
-    }
-
-    .music-info h3 {
-        font-size: 13px;
-    }
-
-    .music-controls {
+    .contador {
         gap: 7px;
     }
 
-    .countdown-container {
-        max-width: 255px;
+    .contador-caja {
+        width: 70px;
+        min-height: 78px;
     }
 
-    .family-card h3 {
-        font-size: 19px;
+    .contador-caja span {
+        font-size: 29px;
     }
 
+    .contador-caja small {
+        font-size: 8px;
+    }
+
+    .evento-detalles {
+        padding: 28px 15px;
+    }
+
+    .evento-detalles h3 {
+        font-size: 27px;
+    }
+
+    .familia-nombres p {
+        font-size: 26px;
+        overflow-wrap: anywhere;
+    }
+
+    .despedida-contenido {
+        padding: 35px 18px;
+    }
+}
+
+
+/* ==========================================
+   CELULARES PEQUEÑOS
+========================================== */
+
+@media (max-width: 360px) {
+
+    .sobre-titulo {
+        font-size: 39px;
+    }
+
+    .sobre-nombre {
+        font-size: 34px;
+    }
+
+    .sobre-boton {
+        width: 95%;
+    }
+
+    .contador-caja {
+        width: 62px;
+    }
+
+    .contador-caja span {
+        font-size: 25px;
+    }
+
+    .spotify-player {
+        padding: 12px;
+    }
+
+    .spotify-info strong {
+        font-size: 11px;
+    }
+
+    .control-volumen input {
+        width: 48px;
+    }
+}
+
+
+/* ==========================================
+   ACCESIBILIDAD
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+
+    .seccion.animar-entrada {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* SECCIÓN LLUVIA DE SOBRES */
+.lluvia-sobres {
+    width: 100%;
+    padding: 65px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.sobres-contenido {
+    width: 100%;
+    max-width: 550px;
+    padding: 40px 30px;
+    border: 1px solid rgba(160, 190, 215, 0.65);
+    border-radius: 18px;
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.96),
+        rgba(225, 241, 250, 0.92)
+    );
+    box-shadow: 0 8px 25px rgba(100, 140, 170, 0.12);
+}
+
+.sobres-subtitulo {
+    display: block;
+    color: #789bb5;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+.sobres-contenido h2 {
+    color: #7198b5;
+    font-size: 30px;
+    margin: 0;
+    font-family: inherit;
+}
+
+.sobres-decoracion {
+    color: #b7c9d8;
+    font-size: 24px;
+    margin: 15px 0;
+}
+
+.sobres-contenido p {
+    color: #687986;
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 0 auto 22px;
+}
+
+.sobres-firma {
+    display: block;
+    color: #789bb5;
+    font-size: 17px;
+    line-height: 1.7;
+    font-style: italic;
+}
+
+@media (max-width: 600px) {
+    .lluvia-sobres {
+        padding: 45px 15px;
+    }
+
+    .sobres-contenido {
+        padding: 32px 22px;
+    }
+
+    .sobres-contenido h2 {
+        font-size: 25px;
+    }
+
+    .sobres-contenido p {
+        font-size: 14px;
+    }
 }

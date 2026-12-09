@@ -1,429 +1,405 @@
-/* =========================================
-   INTRODUCCIÓN: APERTURA DE PUERTAS
-========================================= */
+/* ==========================================
+   MODIFICACIÓN 6
+   ELEMENTOS PRINCIPALES
+========================================== */
 
-const openingScreen = document.getElementById("openingScreen");
-const enterButton = document.getElementById("enterButton");
+const pantallaInicial = document.getElementById("pantallaInicial");
+const btnAbrir = document.getElementById("btnAbrir");
 
+const musica = document.getElementById("musicaFondo");
 
-/* =========================================
-   ELEMENTOS DEL REPRODUCTOR
-========================================= */
+const btnMusica = document.getElementById("btnMusica");
+const iconoMusica = document.getElementById("iconoMusica");
 
-const music = document.getElementById("backgroundMusic");
+const barraProgreso = document.getElementById("barraProgreso");
+const tiempoActual = document.getElementById("tiempoActual");
+const duracionTotal = document.getElementById("duracionTotal");
 
-const playPauseButton = document.getElementById("playPauseButton");
-const playIcon = document.getElementById("playIcon");
-const pauseIcon = document.getElementById("pauseIcon");
+const volumenMusica = document.getElementById("volumenMusica");
+const mensajeMusica = document.getElementById("mensajeMusica");
 
-const muteButton = document.getElementById("muteButton");
-
-const progressBar = document.getElementById("progressBar");
-const volumeControl = document.getElementById("volumeControl");
-
-const currentTimeDisplay = document.getElementById("currentTime");
-const durationDisplay = document.getElementById("duration");
-const volumePercentage = document.getElementById("volumePercentage");
-
-const playerStatus = document.getElementById("playerStatus");
-const musicDisc = document.getElementById("musicDisc");
+let invitacionAbierta = false;
 
 
-/* =========================================
-   ABRIR INVITACIÓN Y COMENZAR MÚSICA
-========================================= */
+/* ==========================================
+   CONFIGURACIÓN DE AUDIO
+========================================== */
 
-if (openingScreen && enterButton) {
+// Volumen normal al 100%.
+musica.volume = 1;
 
-    enterButton.addEventListener("click", () => {
+// Mostrar el volumen inicial.
+volumenMusica.value = 1;
 
-        // Comenzar música al tocar el botón
-        playMusic();
 
-        // Abrir puertas
-        openingScreen.classList.add("is-open");
+/* ==========================================
+   INTENTO DE REPRODUCCIÓN AUTOMÁTICA
+========================================== */
 
-        // Permitir desplazamiento
-        document.body.classList.remove("no-scroll");
+// Algunos navegadores permiten reproducir música
+// al cargar la página. Otros necesitan interacción.
+
+window.addEventListener("load", function () {
+
+    musica.play().then(function () {
+
+        actualizarBotonMusica();
+
+        mensajeMusica.textContent = "Reproduciendo nuestra canción";
+
+    }).catch(function () {
+
+        mensajeMusica.textContent =
+            "Toca el sobre para comenzar la música";
+
+        actualizarBotonMusica();
 
     });
 
-}
+});
 
 
-/* =========================================
-   CUENTA REGRESIVA
-   19 DE DICIEMBRE DE 2026
-   4:30 P. M.
-========================================= */
+/* ==========================================
+   ABRIR SOBRE Y MOSTRAR INVITACIÓN
+========================================== */
 
-const eventDate = new Date(
-    "2026-12-19T16:30:00-06:00"
-).getTime();
+btnAbrir.addEventListener("click", async function () {
 
+    if (invitacionAbierta) return;
 
-const daysElement = document.getElementById("days");
-const hoursElement = document.getElementById("hours");
-const minutesElement = document.getElementById("minutes");
-const secondsElement = document.getElementById("seconds");
+    invitacionAbierta = true;
 
-const countdownMessage = document.getElementById("countdownMessage");
+    // Animación de apertura.
+    pantallaInicial.classList.add("abriendo");
 
+    // Si el navegador bloqueó el audio al cargar,
+    // este toque del usuario permite intentarlo de nuevo.
+    if (musica.paused) {
 
-function formatNumber(number) {
+        try {
 
-    return String(number).padStart(2, "0");
+            await musica.play();
 
-}
+            mensajeMusica.textContent =
+                "Reproduciendo nuestra canción";
 
+        } catch (error) {
 
-function updateCountdown() {
+            mensajeMusica.textContent =
+                "Presiona reproducir para escuchar la canción";
 
-    const now = Date.now();
-
-    const distance = eventDate - now;
-
-    if (distance <= 0) {
-
-        daysElement.textContent = "00";
-        hoursElement.textContent = "00";
-        minutesElement.textContent = "00";
-        secondsElement.textContent = "00";
-
-        countdownMessage.textContent =
-            "¡La celebración ha comenzado!";
-
-        return;
+        }
 
     }
 
+    actualizarBotonMusica();
 
-    const days = Math.floor(
-        distance / (1000 * 60 * 60 * 24)
-    );
+    // Cerrar la portada después de la animación.
+    setTimeout(function () {
 
-    const hours = Math.floor(
-        (distance / (1000 * 60 * 60)) % 24
-    );
+        pantallaInicial.classList.add("oculta");
 
-    const minutes = Math.floor(
-        (distance / (1000 * 60)) % 60
-    );
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
 
-    const seconds = Math.floor(
-        (distance / 1000) % 60
-    );
+    }, 1100);
 
-
-    daysElement.textContent = formatNumber(days);
-    hoursElement.textContent = formatNumber(hours);
-    minutesElement.textContent = formatNumber(minutes);
-    secondsElement.textContent = formatNumber(seconds);
-
-    countdownMessage.textContent =
-        "19 de diciembre de 2026";
-
-}
+});
 
 
-updateCountdown();
+/* ==========================================
+   BOTÓN REPRODUCIR / PAUSAR
+========================================== */
 
-setInterval(updateCountdown, 1000);
+btnMusica.addEventListener("click", async function () {
 
+    if (musica.paused) {
 
-/* =========================================
-   REPRODUCTOR MUSICAL
-========================================= */
+        try {
 
-music.volume = 0.65;
+            await musica.play();
 
-let previousVolume = 0.65;
+            mensajeMusica.textContent =
+                "Reproduciendo nuestra canción";
 
+        } catch (error) {
 
-/* FORMATO DEL TIEMPO */
+            mensajeMusica.textContent =
+                "No se pudo reproducir el audio";
 
-function formatTime(time) {
-
-    if (!Number.isFinite(time)) {
-        return "0:00";
-    }
-
-    const minutes = Math.floor(time / 60);
-
-    const seconds = Math.floor(time % 60);
-
-    return `${minutes}:${String(seconds).padStart(2, "0")}`;
-
-}
-
-
-/* ACTUALIZAR INTERFAZ */
-
-function updatePlayer() {
-
-    const playing = !music.paused;
-
-    playIcon.classList.toggle("hidden", playing);
-
-    pauseIcon.classList.toggle("hidden", !playing);
-
-    musicDisc.classList.toggle("playing", playing);
-
-
-    if (playing) {
-
-        playerStatus.textContent = "REPRODUCIENDO";
-
-    } else if (music.currentTime > 0) {
-
-        playerStatus.textContent = "EN PAUSA";
+        }
 
     } else {
 
-        playerStatus.textContent = "LISTA PARA REPRODUCIR";
+        musica.pause();
+
+        mensajeMusica.textContent =
+            "Canción en pausa";
 
     }
 
+    actualizarBotonMusica();
 
-    playPauseButton.setAttribute(
-        "aria-label",
-        playing ? "Pausar música" : "Reproducir música"
-    );
-
-}
+});
 
 
-/* REPRODUCIR MÚSICA */
+/* ==========================================
+   ACTUALIZAR ICONO DEL REPRODUCTOR
+========================================== */
 
-async function playMusic() {
+function actualizarBotonMusica() {
 
-    try {
+    if (musica.paused) {
 
-        await music.play();
+        iconoMusica.textContent = "▶";
 
-        updatePlayer();
+        btnMusica.setAttribute(
+            "aria-label",
+            "Reproducir música"
+        );
 
-    } catch (error) {
+    } else {
 
-        playerStatus.textContent =
-            "TOCA PARA REPRODUCIR";
+        iconoMusica.textContent = "Ⅱ";
 
-        console.warn(
-            "No se pudo reproducir el audio:",
-            error
+        btnMusica.setAttribute(
+            "aria-label",
+            "Pausar música"
         );
 
     }
 
 }
 
+musica.addEventListener("play", actualizarBotonMusica);
+musica.addEventListener("pause", actualizarBotonMusica);
 
-/* BOTÓN PLAY / PAUSA */
 
-playPauseButton.addEventListener("click", () => {
+/* ==========================================
+   FORMATO DE TIEMPO
+========================================== */
 
-    if (music.paused) {
+function formatoTiempo(segundos) {
 
-        playMusic();
-
-    } else {
-
-        music.pause();
-
+    if (!Number.isFinite(segundos)) {
+        return "0:00";
     }
 
-});
+    const minutos = Math.floor(segundos / 60);
 
+    const segundosRestantes = Math.floor(segundos % 60);
 
-/* EVENTOS DE AUDIO */
-
-music.addEventListener("play", updatePlayer);
-
-music.addEventListener("pause", updatePlayer);
-
-music.addEventListener("loadedmetadata", updateProgress);
-
-music.addEventListener("timeupdate", updateProgress);
-
-
-/* =========================================
-   DETENER MÚSICA AL SALIR
-========================================= */
-
-function stopMusic() {
-
-    if (!music.paused) {
-
-        music.pause();
-
-    }
+    return minutos + ":" +
+        String(segundosRestantes).padStart(2, "0");
 
 }
 
 
-/* Si el invitado cambia de pestaña o minimiza */
+/* ==========================================
+   CARGAR DURACIÓN DE LA CANCIÓN
+========================================== */
 
-document.addEventListener("visibilitychange", () => {
+musica.addEventListener("loadedmetadata", function () {
 
-    if (document.hidden) {
-
-        stopMusic();
-
-    }
+    duracionTotal.textContent =
+        formatoTiempo(musica.duration);
 
 });
 
 
-/* Si abandona o cierra la página */
+/* ==========================================
+   ACTUALIZAR BARRA DE PROGRESO
+========================================== */
 
-window.addEventListener("pagehide", stopMusic);
+musica.addEventListener("timeupdate", function () {
 
-window.addEventListener("beforeunload", stopMusic);
-
-
-/* =========================================
-   BARRA DE PROGRESO
-========================================= */
-
-function updateProgress() {
-
-    const duration = music.duration;
-
-    const current = music.currentTime;
-
-    currentTimeDisplay.textContent = formatTime(current);
-
-
-    if (Number.isFinite(duration) && duration > 0) {
-
-        const percentage = (current / duration) * 100;
-
-        progressBar.value = percentage;
-
-        progressBar.style.background =
-            `linear-gradient(
-                to right,
-                #789bb6 ${percentage}%,
-                #dce6ed ${percentage}%
-            )`;
-
-        durationDisplay.textContent = formatTime(duration);
-
+    if (!Number.isFinite(musica.duration) || musica.duration <= 0) {
+        return;
     }
 
-}
+    const progreso =
+        (musica.currentTime / musica.duration) * 100;
+
+    barraProgreso.value = progreso;
+
+    tiempoActual.textContent =
+        formatoTiempo(musica.currentTime);
+
+    duracionTotal.textContent =
+        formatoTiempo(musica.duration);
+
+});
 
 
-/* ADELANTAR O RETROCEDER */
+/* ==========================================
+   MOVERSE DENTRO DE LA CANCIÓN
+========================================== */
 
-progressBar.addEventListener("input", () => {
+barraProgreso.addEventListener("input", function () {
 
     if (
-        Number.isFinite(music.duration) &&
-        music.duration > 0
+        Number.isFinite(musica.duration) &&
+        musica.duration > 0
     ) {
 
-        music.currentTime =
-            (Number(progressBar.value) / 100) *
-            music.duration;
+        const nuevoTiempo =
+            (barraProgreso.value / 100) * musica.duration;
 
-        updateProgress();
+        musica.currentTime = nuevoTiempo;
 
     }
 
 });
 
 
-/* =========================================
+/* ==========================================
    CONTROL DE VOLUMEN
-========================================= */
+========================================== */
 
-function updateVolume() {
+volumenMusica.addEventListener("input", function () {
 
-    const volume = music.muted ? 0 : music.volume;
+    musica.volume = Number(volumenMusica.value);
 
-    volumeControl.value = music.volume;
+});
 
-    volumePercentage.textContent =
-        `${Math.round(volume * 100)}%`;
 
-    muteButton.textContent =
-        volume === 0 ? "×" : "♫";
+/* ==========================================
+   CUENTA REGRESIVA
+========================================== */
 
-    volumeControl.style.background =
-        `linear-gradient(
-            to right,
-            #789bb6 ${volume * 100}%,
-            #dce6ed ${volume * 100}%
-        )`;
+// 16 de enero de 2027 a las 5:00 PM.
+// Zona horaria de Morelos, México: UTC-6.
+
+const fechaEvento = new Date(
+    "2027-01-16T17:00:00-06:00"
+).getTime();
+
+
+function actualizarContador() {
+
+    const diasElemento = document.getElementById("dias");
+    const horasElemento = document.getElementById("horas");
+    const minutosElemento = document.getElementById("minutos");
+    const segundosElemento = document.getElementById("segundos");
+
+    if (!diasElemento) return;
+
+    const ahora = Date.now();
+
+    const diferencia = fechaEvento - ahora;
+
+    if (diferencia <= 0) {
+
+        diasElemento.textContent = "00";
+        horasElemento.textContent = "00";
+        minutosElemento.textContent = "00";
+        segundosElemento.textContent = "00";
+
+        return;
+
+    }
+
+    const dias = Math.floor(
+        diferencia / (1000 * 60 * 60 * 24)
+    );
+
+    const horas = Math.floor(
+        (diferencia / (1000 * 60 * 60)) % 24
+    );
+
+    const minutos = Math.floor(
+        (diferencia / (1000 * 60)) % 60
+    );
+
+    const segundos = Math.floor(
+        (diferencia / 1000) % 60
+    );
+
+    diasElemento.textContent =
+        String(dias).padStart(2, "0");
+
+    horasElemento.textContent =
+        String(horas).padStart(2, "0");
+
+    minutosElemento.textContent =
+        String(minutos).padStart(2, "0");
+
+    segundosElemento.textContent =
+        String(segundos).padStart(2, "0");
 
 }
 
 
-volumeControl.addEventListener("input", () => {
+actualizarContador();
 
-    const value = Number(volumeControl.value);
+setInterval(actualizarContador, 1000);
 
-    music.volume = value;
 
-    music.muted = value === 0;
+/* ==========================================
+   ANIMACIONES AL DESPLAZARSE
+========================================== */
 
-    if (value > 0) {
+const secciones = document.querySelectorAll(".seccion");
 
-        previousVolume = value;
+secciones.forEach(function (seccion) {
 
+    seccion.classList.add("animar-entrada");
+
+});
+
+
+const observador = new IntersectionObserver(
+
+    function (entradas) {
+
+        entradas.forEach(function (entrada) {
+
+            if (entrada.isIntersecting) {
+
+                entrada.target.classList.add("visible");
+
+                observador.unobserve(entrada.target);
+
+            }
+
+        });
+
+    },
+
+    {
+        threshold: 0.12
     }
 
-    updateVolume();
+);
+
+
+secciones.forEach(function (seccion) {
+
+    observador.observe(seccion);
 
 });
 
 
-/* SILENCIAR Y ACTIVAR */
+// Recordar si la música estaba reproduciéndose
+let musicaEstabaSonando = false;
 
-muteButton.addEventListener("click", () => {
-
-    if (music.muted || music.volume === 0) {
-
-        music.muted = false;
-
-        if (music.volume === 0) {
-
-            music.volume = previousVolume || 0.65;
-
-        }
-
-    } else {
-
-        previousVolume = music.volume;
-
-        music.muted = true;
-
+// Detectar cuando se cambia de pestaña
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    musicaEstabaSonando = !musica.paused;
+    musica.pause();
+  } else {
+    if (musicaEstabaSonando) {
+      musica.play().catch(() => {
+        console.log("No se pudo reanudar la música.");
+      });
     }
-
-    updateVolume();
-
+  }
 });
 
-
-/* =========================================
-   ERRORES
-========================================= */
-
-music.addEventListener("error", () => {
-
-    playerStatus.textContent =
-        "ERROR AL CARGAR EL AUDIO";
-
+// Pausar al abandonar la página
+window.addEventListener("pagehide", () => {
+  musica.pause();
 });
-
-
-/* =========================================
-   INICIALIZACIÓN
-========================================= */
-
-updatePlayer();
-
-updateVolume();
-
-updateProgress();
