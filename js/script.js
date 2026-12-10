@@ -273,7 +273,7 @@ volumenMusica.addEventListener("input", function () {
 // Zona horaria de Morelos, México: UTC-6.
 
 const fechaEvento = new Date(
-    "2027-01-16T17:00:00-06:00"
+    "2026-12-19T16:30:00-06:00"
 ).getTime();
 
 
